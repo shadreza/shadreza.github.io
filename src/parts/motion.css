@@ -1,0 +1,78 @@
+
+/* v3: full-site motion */
+.btn,.filters button,#bar button{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease;z-index:-1}
+.btn:hover::after{transform:translateX(120%)}
+.btn{transition:transform .25s cubic-bezier(.2,.8,.2,1),translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+nav{transition:padding .3s,box-shadow .3s}
+nav.sc{box-shadow:0 10px 30px -18px #000000}
+@media(min-width:900px){nav.sc{padding-block:6px}}
+nav .scroll a{position:relative}
+nav .scroll a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav .scroll a:hover::after,nav .scroll a.on::after{transform:scaleX(1)}
+
+.hero::before{content:"";position:absolute;inset:-40px;background-image:radial-gradient(color-mix(in srgb,var(--ink) 22%,transparent) 1.2px,transparent 1.4px);background-size:28px 28px;opacity:.35;animation:dots 30s linear infinite;pointer-events:none}
+@keyframes dots{to{transform:translate(28px,28px)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,70%) var(--my,30%),color-mix(in srgb,#fff 26%,transparent),transparent 60%);pointer-events:none;opacity:var(--spot,0);transition:opacity .4s}
+.hero>.wrap{position:relative;z-index:1}
+.role,.intro,.ctas,.live,.chip,.hfoot>div{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.role{animation-delay:.35s}.intro{animation-delay:.5s}.ctas{animation-delay:.65s}.live{animation-delay:.8s}.chip{animation-delay:.9s}
+.hfoot>div:nth-child(1){animation-delay:.9s}.hfoot>div:nth-child(2){animation-delay:1s}.hfoot>div:nth-child(3){animation-delay:1.1s}.hfoot>div:nth-child(4){animation-delay:1.2s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.art .nd{transform-box:fill-box;transform-origin:center;animation:nodein .7s cubic-bezier(.3,1.4,.5,1) both}
+.art .nd:nth-of-type(1){animation-delay:.2s}.art .nd:nth-of-type(2){animation-delay:.3s}.art .nd:nth-of-type(3){animation-delay:.4s}.art .nd:nth-of-type(4){animation-delay:.55s}.art .nd:nth-of-type(5){animation-delay:.6s}.art .nd:nth-of-type(6){animation-delay:.7s}.art .nd:nth-of-type(7){animation-delay:.75s}.art .nd:nth-of-type(8){animation-delay:.8s}.art .nd:nth-of-type(9){animation-delay:.85s}.art .nd:nth-of-type(10){animation-delay:1s}
+@keyframes nodein{from{opacity:0;transform:scale(.6)}}
+.art .reg{transform-box:fill-box;transform-origin:center;animation:flow 3s linear infinite,regin 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes regin{from{opacity:0;transform:scale(.92)}}
+.wave{position:absolute;left:0;bottom:-1px;width:200%;height:46px;z-index:1;animation:wave 18s linear infinite;pointer-events:none}
+.wave path{fill:var(--ink)}
+@keyframes wave{to{transform:translateX(-50%)}}
+.hero{padding-bottom:calc(clamp(44px,6vw,96px) + 30px)}
+
+@supports (animation-timeline: view()){
+  #prog{animation:px linear both;animation-timeline:scroll(root)}
+  @keyframes px{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .art{animation:par linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+  @keyframes par{to{translate:0 70px;scale:.92;opacity:.55}}
+  #heroText{animation:par2 linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+  @keyframes par2{to{translate:0 -40px;opacity:.35}}
+  :is(#main,#detail) :is(h2,.lead,.card,.bar,.big>div,.job,.grp,.step,.pil,.ser,.wr,.hbox,.term,.res>div,.dsec,.aside,.pn a,.filters,.certs){
+    animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+  @keyframes rv{from{opacity:.2;translate:0 56px;scale:.96}}
+  .card:nth-child(3n+2),.big>div:nth-child(2n),.ser:nth-child(2n),.pil:nth-child(2n),.step:nth-child(2n){animation-range:entry 6% cover 32%}
+  .card:nth-child(3n+3),.pil:nth-child(3n),.step:nth-child(3n){animation-range:entry 12% cover 38%}
+  .tlw{view-timeline:--tl}
+  .tlw::before{transform-origin:top;animation:liney linear both;animation-timeline:--tl;animation-range:entry 10% exit 40%}
+  @keyframes liney{from{transform:scaleY(.04)}}
+  .mq{animation:mqs linear both;animation-timeline:view()}
+  @keyframes mqs{from{transform:skewY(-2deg) scale(1.04)}to{transform:skewY(1.5deg) scale(1.04)}}
+  .pil svg{animation:spin linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+  @keyframes spin{from{transform:rotate(-90deg) scale(.4)}}
+  body.edit *{animation-timeline:auto!important}
+  body.edit :is(h2,.lead,.card,.bar,.big>div,.job,.grp,.step,.pil,.ser,.wr,.hbox,.term,.res>div,.dsec,.aside,.art,#heroText,.mq){animation:none!important}
+}
+.card .k,.res b{background:linear-gradient(90deg,var(--acc),#ffb27a,var(--acc));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+.card.f .k{background-image:linear-gradient(90deg,#ff9a4a,#ffd2ad,#ff9a4a)}
+@keyframes sheen{to{background-position:-200% 0}}
+.tags span,.chips span,.pills .p{transition:transform .2s,background .2s,border-color .2s}
+.card:hover .tags span{transform:translateY(-2px)}
+.card:hover .tags span:nth-child(2){transition-delay:.04s}.card:hover .tags span:nth-child(3){transition-delay:.08s}.card:hover .tags span:nth-child(4){transition-delay:.12s}.card:hover .tags span:nth-child(5){transition-delay:.16s}
+.grp.hit{animation:hit .6s ease}
+@keyframes hit{40%{transform:scale(1.02)}}
+.wins li{transition:transform .25s}
+.wins li:hover{transform:translateX(6px)}
+.wr,.ser,.pil,.hbox{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .3s}
+.ser:hover{transform:translateY(-4px);box-shadow:0 18px 40px -26px color-mix(in srgb,var(--ink) 55%,transparent)}
+.hbox:hover{border-color:var(--acc)}
+.fs{transition:transform .25s,border-color .25s}
+.fs:hover{transform:translateY(-4px);border-color:var(--acc)}
+
+::view-transition-old(root){animation:vtout .35s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtout{to{opacity:0;transform:scale(.97)}}
+@keyframes vtin{from{opacity:0;transform:translateY(30px)}}
+::view-transition-group(pcard),::view-transition-group(ptitle){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+
+@media(prefers-reduced-motion:reduce){.hero::before,.wave{animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.card .k,.res b{animation:none!important}}
